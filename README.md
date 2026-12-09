@@ -8,6 +8,8 @@
 
 ## GitHub Pages 发布
 
+首次发布前，请仓库管理员进入 Settings → Pages，在 Build and deployment 中将 Source 设为 GitHub Actions 并保存。当前 GitHub App 授权不允许自动创建 Pages 站点，因此需要这一次手动启用。
+
 1. 仓库根目录需包含 `index.html`、`.nojekyll`、`README.md` 和 `source/part-XX.txt`。
 2. 在 GitHub 仓库 Settings → Pages 中，选择 Deploy from a branch。
 3. Branch 选择 `main`，目录选择 `/ (root)`，保存。
