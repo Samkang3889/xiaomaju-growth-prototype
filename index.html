@@ -2,16 +2,469 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>小马驹｜用户增长系统 V3.0</title>
-<style>body{font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;background:#f8f5f1;color:#263445;display:grid;place-items:center;min-height:100vh;margin:0}.loading{padding:24px 28px;border-radius:18px;background:white;box-shadow:0 10px 40px #26344518;text-align:center}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#f47b20;margin:0 3px;animation:p 1s infinite alternate}@keyframes p{to{opacity:.25;transform:translateY(-3px)}}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>小马驹｜12.12用户增长系统全链路交互原型 V3.0</title>
+<style>
+:root{
+ --orange:#F47B20;--orange2:#FF9A3D;--orange-soft:#FFF0E1;--ink:#263445;--muted:#7E8996;
+ --bg:#F5F6F8;--line:#E9E7E3;--white:#fff;--green:#23A56B;--blue:#5B91C9;
+ --shadow:0 16px 42px rgba(41,48,58,.10);--radius:20px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#f8f3ed 0%,#f5f7fa 52%,#fff7ef 100%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+button,input,select{font:inherit}button{cursor:pointer}
+.topbar{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);border-bottom:1px solid #eee;position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:19px}
+.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,#ff9c36,#eb6b12);display:grid;place-items:center;color:#fff;font-size:21px;box-shadow:0 6px 14px #f47b2033}
+.brand small{display:block;font-size:10px;color:#9b8b7b;font-weight:500;letter-spacing:1px;margin-top:1px}
+.top-actions{display:flex;align-items:center;gap:9px}
+.mode-btn,.ghost-btn,.solid-btn{border:0;border-radius:11px;padding:10px 15px;font-weight:700}
+.mode-btn{background:#f2f3f5;color:#687483}
+.mode-btn.active{background:#fff0e2;color:#d96712;box-shadow:inset 0 0 0 1px #ffd3ad}
+.ghost-btn{background:#fff;border:1px solid #e8e8e8;color:#526071}
+.solid-btn{background:linear-gradient(100deg,#ff9b39,#ef6e12);color:#fff;box-shadow:0 7px 16px #ef781f2c}
+.shell{max-width:1440px;margin:24px auto;padding:0 20px}
+.workspace{display:grid;grid-template-columns:250px minmax(390px,1fr) 270px;gap:22px;align-items:start}
+.panel{background:#fff;border:1px solid #eeece8;border-radius:22px;box-shadow:var(--shadow)}
+.left-panel,.right-panel{padding:18px;position:sticky;top:88px}
+.eyebrow{font-size:10px;letter-spacing:1.5px;color:#bd7b43;font-weight:800}
+.panel-title{font-size:15px;font-weight:850;margin:6px 0 12px}
+.flow-list{display:flex;flex-direction:column;gap:6px}
+.flow-item{border:0;background:transparent;text-align:left;padding:10px 10px;border-radius:12px;display:flex;align-items:center;gap:10px;color:#667282;font-size:12px}
+.flow-item:hover,.flow-item.active{background:#fff0e3;color:#d66b19;font-weight:800}
+.flow-num{width:24px;height:24px;border-radius:8px;background:#f1f3f5;display:grid;place-items:center;font-size:11px;font-weight:800}
+.flow-item.active .flow-num{background:var(--orange);color:#fff}
+.flow-divider{height:1px;background:#eee;margin:8px 0}
+.stage{display:flex;justify-content:center;min-width:0}
+.phone{width:min(100%,430px);min-height:780px;background:#fff;border:9px solid #1d2731;border-radius:42px;box-shadow:0 28px 70px rgba(26,37,50,.22);overflow:hidden;position:relative}
+.phone:before{content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);width:104px;height:20px;background:#18212a;border-radius:0 0 14px 14px;z-index:5}
+.statusbar{height:32px;padding:7px 18px 0;font-size:10px;font-weight:800;display:flex;justify-content:space-between;color:#263445;background:#fff}
+.appbar{height:52px;padding:0 16px;border-bottom:1px solid #f0eee9;display:flex;align-items:center;justify-content:space-between;background:#fff}
+.app-brand{display:flex;align-items:center;gap:8px;font-weight:850}
+.app-logo{width:28px;height:28px;border-radius:9px;background:linear-gradient(140deg,#ff9e3c,#ed6c13);color:#fff;display:grid;place-items:center;font-size:16px}
+.appbar small{font-size:10px;color:#9aa2aa;font-weight:500}
+.back{border:0;background:transparent;font-size:20px;color:#526070;padding:4px 8px}
+.screen{height:calc(780px - 91px);overflow-y:auto;background:linear-gradient(180deg,#fff 0%,#fffaf4 100%);padding:14px 14px 28px;scrollbar-width:thin}
+.screen::-webkit-scrollbar{width:4px}.screen::-webkit-scrollbar-thumb{background:#eadfd4;border-radius:8px}
+.card{background:#fff;border:1px solid #f0ece7;border-radius:18px;padding:14px;box-shadow:0 7px 22px rgba(70,57,44,.045);margin-bottom:12px}
+.hero{position:relative;overflow:hidden;min-height:202px;border-radius:20px;padding:20px 16px;background:linear-gradient(115deg,#fff1e2 0%,#ffe3c7 54%,#fff7eb 100%);margin-bottom:13px}
+.hero:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,#fff9 0%,#fff0 68%);right:-35px;top:-24px}
+.hero-img{position:absolute;right:-3px;bottom:0;width:48%;height:100%;object-fit:cover;object-position:center 20%;opacity:.88;mask-image:linear-gradient(90deg,transparent 0%,#000 40%)}
+.hero-copy{position:relative;z-index:2;width:64%}
+.hero-tag{font-size:10px;letter-spacing:1.8px;color:#a65a22;font-weight:900}
+.hero h1{font-size:27px;line-height:1.2;margin:9px 0 8px;color:#263445;letter-spacing:-.5px}
+.hero p{font-size:11px;line-height:1.7;color:#7e6858;margin:0 0 12px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;background:#fff9f1;border:1px solid #ffe0bf;border-radius:99px;color:#9a5b2b;font-size:10px;font-weight:750}
+.person{display:flex;align-items:center;gap:12px}
+.avatar{width:72px;height:72px;object-fit:cover;border-radius:18px;background:#f4e8dc;border:2px solid #fff;box-shadow:0 4px 12px #26344518}
+.person-info{min-width:0;flex:1}
+.person-info h3{margin:0 0 5px;font-size:16px}
+.person-info p{margin:0;font-size:10px;color:#8a929b;line-height:1.6}
+.assist-count{text-align:right;color:var(--orange);font-size:25px;font-weight:900}
+.assist-count small{display:block;color:#8d969f;font-size:10px;font-weight:500}
+.progress{height:7px;background:#f2eee9;border-radius:99px;margin:14px 0 8px;overflow:hidden}
+.progress span{display:block;height:100%;width:62%;border-radius:99px;background:linear-gradient(90deg,#ffb35d,#ef7519)}
+.row-between{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.micro{font-size:10px;color:#89929c;line-height:1.6}
+.primary{width:100%;border:0;border-radius:13px;padding:13px 14px;background:linear-gradient(100deg,#ff9d3d,#ed6d12);color:#fff;font-weight:850;font-size:14px;box-shadow:0 7px 16px #ef781f30}
+.primary:active{transform:translateY(1px)}
+.secondary{width:100%;border:1px solid #ffd5b3;border-radius:13px;padding:12px;background:#fff6ed;color:#d66a17;font-weight:800}
+.text-btn{border:0;background:transparent;color:#d96c1b;font-weight:750;padding:8px 4px;font-size:11px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:17px 2px 9px;font-size:14px;font-weight:900}
+.section-head:before{content:"";width:4px;height:16px;background:#ef8a36;border-radius:5px;margin-right:7px}
+.section-head span{margin-left:auto;color:#9aa2aa;font-size:10px;font-weight:500}
+.benefit-strip{display:flex;gap:10px;align-items:center;padding:12px;background:#fff4e7;border:1px solid #ffe4c8;border-radius:16px;margin:12px 0}
+.gift{width:42px;height:42px;border-radius:14px;background:#ffe2c5;display:grid;place-items:center;font-size:24px;flex:none}
+.benefit-strip strong{font-size:12px;display:block;margin-bottom:4px}
+.benefit-strip small{font-size:10px;color:#8a7b6e;line-height:1.5}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.step-chip{border-radius:12px;padding:9px 4px;text-align:center;background:#f7f5f2;color:#87909a;font-size:9px}
+.step-chip b{display:block;color:#d9792b;font-size:11px;margin-bottom:3px}
+.notice{background:#eff7fb;color:#597286;padding:10px 11px;border-radius:12px;font-size:10px;line-height:1.6;margin:10px 0}
+.mall-card{overflow:hidden;border-radius:17px;background:linear-gradient(120deg,#fff1e2,#f9d8b8);padding:13px;display:flex;align-items:center;gap:10px}
+.mall-visual{width:92px;height:72px;border-radius:12px;background:linear-gradient(145deg,#f6b36c,#8f5b42);display:grid;place-items:center;color:#fff;font-size:29px;flex:none;box-shadow:inset 0 0 0 1px #ffffff55}
+.mall-card strong{display:block;font-size:12px;margin-bottom:5px}
+.mall-card small{font-size:10px;color:#826d5a;line-height:1.5}
+.form-title{font-size:21px;font-weight:900;margin:8px 0 7px}
+.form-sub{font-size:11px;color:#87909a;line-height:1.7;margin:0 0 18px}
+.big-icon{width:64px;height:64px;border-radius:22px;background:#fff0df;color:#e77820;display:grid;place-items:center;font-size:29px;margin:22px auto 14px}
+.input-group{margin:13px 0}
+.input-group label{display:block;font-size:11px;font-weight:800;margin-bottom:7px}
+.input{width:100%;border:1px solid #e8e8e8;background:#fff;border-radius:12px;padding:13px 12px;outline:none;color:#263445}
+.input:focus{border-color:#f5a05b;box-shadow:0 0 0 3px #ffebd9}
+.code-row{display:flex;gap:8px}.code-row .input{flex:1;min-width:0}.code-btn{border:1px solid #ffd7b9;background:#fff5eb;color:#d66a17;border-radius:11px;padding:0 10px;font-size:10px;font-weight:800;white-space:nowrap}
+.checkline{display:flex;align-items:flex-start;gap:8px;font-size:10px;line-height:1.6;color:#697584;margin:12px 0}
+.checkline input{margin-top:2px;accent-color:#ed781e}
+.coupon{display:flex;gap:10px;padding:12px;border:1px solid #f0e8df;border-radius:15px;background:#fff;margin:9px 0;align-items:center}
+.coupon-icon{width:52px;height:52px;border-radius:14px;background:#fff0e2;display:grid;place-items:center;font-size:25px;flex:none}
+.coupon-main{flex:1;min-width:0}
+.coupon-main strong{display:block;font-size:12px;margin-bottom:4px}
+.coupon-main small{display:block;color:#9299a1;font-size:9px;line-height:1.5}
+.coupon-price{font-size:18px;font-weight:900;color:#ed7419;white-space:nowrap}
+.mini-btn{border:0;border-radius:9px;background:#fff0e3;color:#d66a17;padding:7px 10px;font-size:10px;font-weight:850}
+.mini-btn:disabled{background:#f1f2f3;color:#9aa1a9}
+.success-mark{width:72px;height:72px;border-radius:50%;margin:26px auto 13px;background:linear-gradient(140deg,#a7e7c8,#36b77e);color:#fff;display:grid;place-items:center;font-size:38px;box-shadow:0 9px 24px #2eb47733}
+.center{text-align:center}
+.member-card{background:linear-gradient(125deg,#8d5d3b,#3d2c27);color:#fff;border-radius:18px;padding:18px;position:relative;overflow:hidden}
+.member-card:after{content:"";position:absolute;width:150px;height:150px;border:1px solid #ffffff28;border-radius:50%;right:-20px;top:-55px}
+.member-card .member-level{font-size:10px;color:#f7d4aa}
+.member-card h2{font-size:20px;margin:8px 0 18px}
+.member-card small{font-size:10px;color:#f4d9c4}
+.qrbox{width:160px;height:160px;margin:14px auto;background:#fff;border:10px solid #fff;border-radius:12px;box-shadow:0 0 0 1px #eee;display:grid;place-items:center}
+.qrbox svg{width:100%;height:100%}
+.tab-row{display:flex;gap:5px;background:#f3f4f5;border-radius:11px;padding:4px;margin:12px 0}
+.tab-row button{flex:1;border:0;background:transparent;padding:8px 4px;border-radius:8px;color:#7d8792;font-size:10px;font-weight:750}
+.tab-row button.active{background:#fff;color:#d66a17;box-shadow:0 2px 6px #0000000d}
+.footer-note{text-align:center;font-size:9px;color:#a3a8ae;margin:16px 0 4px;line-height:1.6}
+.right-panel .info-box{padding:11px;background:#fff8f0;border-radius:13px;font-size:10px;line-height:1.7;color:#80684f;margin:10px 0}
+.metric{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:11px}
+.metric strong{font-size:13px;color:#263445}
+.admin-shell{display:none;grid-template-columns:220px minmax(0,1fr);gap:18px;max-width:1440px;margin:24px auto;padding:0 20px}
+.admin-side{padding:18px;position:sticky;top:88px}
+.admin-nav{display:flex;flex-direction:column;gap:5px}
+.admin-nav button{border:0;background:transparent;text-align:left;border-radius:11px;padding:11px;color:#687484;font-weight:700;font-size:12px}
+.admin-nav button.active,.admin-nav button:hover{background:#fff0e2;color:#d96c19}
+.admin-main{min-width:0}
+.admin-banner{padding:16px 18px;border-radius:17px;background:linear-gradient(100deg,#fff0df,#fffaf5);border:1px solid #ffe3c9;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.admin-banner strong{font-size:15px}.admin-banner small{display:block;color:#947b65;font-size:10px;margin-top:5px}
+.demo-tag{background:#fff;border:1px solid #ffd7b5;color:#c66a1e;border-radius:99px;padding:6px 10px;font-size:10px;font-weight:800}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid #eeece8;border-radius:16px;padding:14px;box-shadow:0 7px 20px #27374808}
+.kpi small{font-size:10px;color:#8d96a0}.kpi strong{display:block;font-size:22px;margin:7px 0;color:#263445}.kpi em{font-style:normal;font-size:9px;color:#23a56b}
+.admin-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+.admin-card{background:#fff;border:1px solid #eeece8;border-radius:17px;padding:16px;box-shadow:0 7px 20px #27374808;margin-bottom:14px;min-width:0}
+.admin-card h3{font-size:13px;margin:0 0 12px}
+.funnel-row{display:grid;grid-template-columns:100px 1fr 54px;gap:8px;align-items:center;margin:10px 0;font-size:10px;color:#65717e}
+.funnel-track{height:11px;background:#f3f3f3;border-radius:99px;overflow:hidden}.funnel-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffc17b,#ef781f)}
+.chart{height:155px;display:flex;align-items:end;gap:9px;padding:12px 8px 20px;border-bottom:1px solid #eaeaea;position:relative}
+.bar{flex:1;min-width:10px;background:linear-gradient(180deg,#ffc27f,#f07820);border-radius:7px 7px 0 0;position:relative}
+.bar small{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:8px;color:#9299a1}
+.table-wrap{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:10px;min-width:560px}
+th{text-align:left;color:#89929b;background:#fafafa;padding:10px 9px;font-weight:800;white-space:nowrap}
+td{padding:10px 9px;border-bottom:1px solid #f0f0f0;color:#4e5b69;white-space:nowrap}
+.status{padding:4px 7px;border-radius:99px;background:#eaf8f0;color:#219765;font-size:9px;font-weight:800}
+.status.warn{background:#fff4e6;color:#c77723}.status.gray{background:#f0f1f2;color:#78818a}
+.admin-toolbar{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.search{border:1px solid #e6e8ea;border-radius:10px;padding:9px 11px;font-size:10px;min-width:180px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:#263445;color:#fff;padding:11px 16px;border-radius:12px;font-size:12px;z-index:100;transition:.25s;box-shadow:0 10px 24px #0003}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.modal-backdrop{position:fixed;inset:0;background:#15202b66;display:none;align-items:center;justify-content:center;padding:20px;z-index:90}
+.modal{width:min(420px,100%);background:#fff;border-radius:20px;padding:20px;box-shadow:0 22px 70px #0004}
+.modal h3{margin:0 0 8px;font-size:16px}.modal p{font-size:11px;line-height:1.7;color:#6f7a87}
+.modal-actions{display:flex;gap:8px;margin-top:16px}.modal-actions button{flex:1}
+@media(max-width:1100px){.workspace{grid-template-columns:210px minmax(360px,1fr)}.right-panel{display:none}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.topbar{padding:0 12px;height:58px}.top-actions .mode-btn{padding:8px 9px;font-size:10px}.top-actions .ghost-btn{display:none}.shell{padding:0;margin:0}.workspace{display:block}.left-panel,.right-panel{display:none}.stage{display:block}.phone{width:100%;max-width:500px;min-height:100vh;border:0;border-radius:0;box-shadow:none;margin:auto}.phone:before{display:none}.screen{height:calc(100vh - 91px);min-height:650px}.admin-shell{display:none;padding:12px;margin:0;grid-template-columns:1fr}.admin-side{position:static}.admin-nav{display:grid;grid-template-columns:repeat(3,1fr)}.admin-main{min-width:0}.admin-grid{grid-template-columns:1fr}.admin-banner{align-items:flex-start;flex-direction:column}.kpis{grid-template-columns:repeat(2,1fr)}}
+</style>
 </head>
-<body><div class="loading"><strong>小马驹用户增长系统 V3.0</strong><p>正在加载交互原型 <span class="dot"></span><span class="dot"></span><span class="dot"></span></p></div>
+<body>
+<header class="topbar">
+ <div class="brand"><div class="logo">马</div><div>小马驹<small>成长 · 陪伴 · 美好时光</small></div></div>
+ <div class="top-actions">
+  <button class="mode-btn active" id="userMode" onclick="switchMode('user')">用户端全链路</button>
+  <button class="mode-btn" id="adminMode" onclick="switchMode('admin')">运营管理后台</button>
+  <button class="ghost-btn" onclick="resetDemo()">重置演示</button>
+ </div>
+</header>
+
+<div class="shell" id="userShell">
+ <div class="workspace">
+  <aside class="panel left-panel">
+   <div class="eyebrow">USER JOURNEY</div><div class="panel-title">完整用户动作链路</div>
+   <div class="flow-list" id="flowList"></div>
+   <div class="flow-divider"></div>
+   <div class="eyebrow">ENTRY MODE</div>
+   <button class="flow-item" onclick="enterMall()"><span class="flow-num">B</span>场外用户独立领券</button>
+   <div class="info-box" style="padding:10px;background:#fff7ee;border-radius:12px;font-size:10px;color:#87684e;line-height:1.7;margin-top:12px">本原型为可点击演示。微信授权、短信验证、公众号关注和核销均为模拟动作，不会连接真实账户或产生真实交易。</div>
+  </aside>
+  <main class="stage">
+   <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>●●●　◉　▰</span></div>
+    <div class="appbar"><button class="back" id="backBtn" onclick="goBack()">‹</button><div class="app-brand"><span class="app-logo">马</span>小马驹</div><small id="pageLabel">活动助力</small></div>
+    <div class="screen" id="screen"></div>
+   </div>
+  </main>
+  <aside class="panel right-panel">
+   <div class="eyebrow">LIVE DEMO</div><div class="panel-title">当前演示数据</div>
+   <div class="metric"><span>活动访问</span><strong id="liveUv">12,846</strong></div>
+   <div class="metric"><span>身份验证</span><strong id="liveVerified">6,281</strong></div>
+   <div class="metric"><span>有效会员</span><strong id="liveMembers">3,928</strong></div>
+   <div class="metric"><span>已领取消费券</span><strong id="liveCoupons">4,206</strong></div>
+   <div class="metric"><span>已核销</span><strong id="liveRedeemed">368</strong></div>
+   <div class="info-box">右侧数据会随本次模拟操作实时变化。正式环境需要由服务端事件和数据库统计驱动。</div>
+   <button class="secondary" onclick="switchMode('admin')">查看后台数据看板</button>
+  </aside>
+ </div>
+</div>
+
+<div class="admin-shell" id="adminShell">
+ <aside class="panel admin-side">
+  <div class="eyebrow">ADMIN CONSOLE</div><div class="panel-title">小马驹运营后台</div>
+  <div class="admin-nav" id="adminNav">
+   <button class="active" data-tab="overview" onclick="adminTab('overview',this)">▦ 数据总览</button>
+   <button data-tab="funnel" onclick="adminTab('funnel',this)">⌁ 增长漏斗</button>
+   <button data-tab="users" onclick="adminTab('users',this)">♙ 用户与会员</button>
+   <button data-tab="participants" onclick="adminTab('participants',this)">☆ 选手管理</button>
+   <button data-tab="coupons" onclick="adminTab('coupons',this)">▣ 商户与消费券</button>
+   <button data-tab="redemption" onclick="adminTab('redemption',this)">✓ 核销与对账</button>
+   <button data-tab="channels" onclick="adminTab('channels',this)">⇄ 渠道与裂变</button>
+   <button data-tab="audit" onclick="adminTab('audit',this)">⚙ 权限与日志</button>
+  </div>
+ </aside>
+ <main class="admin-main" id="adminMain"></main>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()">
+ <div class="modal"><h3 id="modalTitle">提示</h3><div id="modalBody"></div><div class="modal-actions" id="modalActions"></div></div>
+</div>
+<div class="toast" id="toast"></div>
+
 <script>
-(async()=>{
- const total=10;
- const files=Array.from({length:total},(_,i)=>`source/part-${String(i+1).padStart(2,'0')}.txt`);
- const parts=await Promise.all(files.map(async url=>{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw new Error(`资源加载失败：${url} (${r.status})`);return r.text()}));
- document.open();document.write(parts.join(''));document.close();
-})().catch(e=>{document.body.innerHTML='<main style="max-width:560px;margin:12vh auto;padding:24px;font-family:system-ui;color:#263445"><h2>页面加载失败</h2><p>'+String(e.message).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'</p><p>请刷新页面，或稍后重试。</p></main>';});
-</script></body></html>
+const AVATARS = ["data:image/jpeg;base64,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", "data:image/jpeg;base64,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", "data:image/jpeg;base64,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", "data:image/jpeg;base64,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"];
+const STAGE_IMG = "data:image/jpeg;base64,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";
+const participants = [
+ {id:'A012',name:'乐乐',title:'少儿艺术展演',age:'8岁',count:268,avatar:AVATARS[0],quote:'每一次登台，都是成长的闪光。'},
+ {id:'A018',name:'晨晨',title:'少儿声乐展示',age:'7岁',count:186,avatar:AVATARS[1],quote:'勇敢表达，让热爱被看见。'},
+ {id:'A026',name:'小宇',title:'创意美术展示',age:'9岁',count:152,avatar:AVATARS[2],quote:'用想象力描绘自己的世界。'},
+ {id:'A031',name:'朵朵',title:'舞蹈艺术展示',age:'8岁',count:319,avatar:AVATARS[3],quote:'每一份努力，都值得掌声。'}
+];
+const couponTemplates = [
+ {id:'C001',name:'餐饮美食券',face:'🍜',merchant:'COCO City · 参与餐饮商户',price:'¥20',threshold:'满100元可用',valid:'领取后15天内有效',terms:'适用于活动合作餐饮商户指定门店；不可与部分优惠叠加。'},
+ {id:'C002',name:'亲子体验券',face:'🎨',merchant:'COCO City · 亲子体验商户',price:'¥50',threshold:'满200元可用',valid:'领取后15天内有效',terms:'适用于指定亲子体验项目；需提前向门店确认可预约时段。'},
+ {id:'C003',name:'零售购物券',face:'🛍️',merchant:'COCO City · 参与零售商户',price:'¥30',threshold:'满150元可用',valid:'领取后15天内有效',terms:'仅限指定零售门店使用；特价商品及部分品牌商品除外。'},
+ {id:'C004',name:'生活服务券',face:'🧋',merchant:'COCO City · 生活服务商户',price:'¥10',threshold:'满50元可用',valid:'领取后15天内有效',terms:'仅限活动公示的合作商户及门店使用。'}
+];
+const demoState = () => ({
+ page:'home', entry:'share', participantIndex:0, wx:false, phone:'', phoneVerified:false, voted:false,
+ member:false, memberId:'', memberName:'', memberConsent:false, privacy:false, follow:false,
+ coupons:[], used:[], currentCoupon:null, walletTab:'unused', previous:[],
+ uv:12846, verified:6281, members:3928, couponCount:4206, redeemed:368,
+ userRecords:[{phone:'138****6728',source:'选手分享 A012',status:'已验证',member:'已登记',time:'15:24'},{phone:'186****3291',source:'商场二维码',status:'已验证',member:'未登记',time:'15:18'}],
+ audit:[{time:'15:24:08',operator:'系统',action:'模拟用户进入选手分享页',result:'成功'}]
+});
+let state = demoState();
+let adminCurrent = 'overview';
+const flow = [
+ ['home','01','活动分享页'],['wechat','02','微信身份授权'],['phone','03','手机号验证'],['success','04','助力成功'],['coupons','05','基础券领取'],['follow','06','公众号加码（自愿）'],['member','07','会员登记'],['memberSuccess','08','会员注册成功'],['wallet','09','我的消费券包'],['couponDetail','10','优惠券详情/核销'],['profile','11','会员中心']
+];
+function money(n){return Number(n).toLocaleString('zh-CN')}
+function currentP(){return participants[state.participantIndex]}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>t.classList.remove('show'),2400)}
+function setPage(p){if(state.page!==p)state.previous.push(state.page);state.page=p;renderUser()}
+function goBack(){if(state.previous.length){state.page=state.previous.pop();renderUser()}else if(state.page!=='home'){state.page='home';renderUser()}}
+function openModal(title,body,actions){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=body;document.getElementById('modalActions').innerHTML=actions;document.getElementById('modalBackdrop').style.display='flex'}
+function closeModal(){document.getElementById('modalBackdrop').style.display='none'}
+function switchMode(mode){
+ const isUser=mode==='user';
+ document.getElementById('userShell').style.display=isUser?'block':'none';
+ document.getElementById('adminShell').style.display=isUser?'none':'grid';
+ document.getElementById('userMode').classList.toggle('active',isUser);
+ document.getElementById('adminMode').classList.toggle('active',!isUser);
+ if(!isUser)renderAdmin();
+}
+function renderFlow(){
+ const wrap=document.getElementById('flowList');
+ wrap.innerHTML=flow.map(([page,num,label])=>`<button class="flow-item ${state.page===page?'active':''}" onclick="jump('${page}')"><span class="flow-num">${num}</span>${label}</button>`).join('');
+}
+function jump(p){
+ if(p==='wechat'||p==='phone'||p==='success'||p==='coupons'||p==='follow'||p==='member'||p==='memberSuccess'||p==='wallet'||p==='couponDetail'||p==='profile'){
+  if(!state.wx && !['home','wechat'].includes(p)){toast('请先完成微信身份授权演示');return}
+ }
+ if(p==='memberSuccess'&&!state.member){toast('当前账号尚未登记会员');return}
+ if(p==='couponDetail'&&!state.currentCoupon){state.currentCoupon=state.coupons[0]||couponTemplates[0]}
+ state.page=p;state.previous=[];renderUser()
+}
+function enterAssist(){
+ state.entry='share';
+ if(state.voted){toast('你已为该选手助力，无需重复操作');setPage('success');return}
+ setPage('wechat');
+}
+function enterMall(){
+ state.entry='mall';state.previous=[];setPage('mall');
+}
+function startMallAuth(){state.entry='mall';setPage('wechat')}
+function authorizeWechat(){
+ state.wx=true;state.uv++;
+ state.audit.unshift({time:new Date().toLocaleTimeString('zh-CN',{hour12:false}),operator:'系统',action:'模拟微信身份授权成功',result:'成功'});
+ setPage('phone');toast('微信身份识别成功（演示）')
+}
+function verifyPhone(){
+ const phone=document.getElementById('phoneInput')?.value.trim()||'';
+ const code=document.getElementById('otpInput')?.value.trim()||'';
+ if(!/^1\d{10}$/.test(phone)){toast('请输入正确的11位手机号');return}
+ if(code!=='123456'){toast('验证码错误，演示验证码为123456');return}
+ if(!document.getElementById('privacyCheck')?.checked){toast('请先阅读并确认个人信息处理说明');return}
+ state.phone=phone;state.phoneVerified=true;state.privacy=true;state.verified++;
+ state.userRecords.unshift({phone:phone.slice(0,3)+'****'+phone.slice(-4),source:state.entry==='mall'?'商场独立领券入口':'选手分享 '+currentP().id,status:'已验证',member:'未登记',time:new Date().toLocaleTimeString('zh-CN',{hour12:false}).slice(0,5)});
+ if(state.entry==='mall'){setPage('mallList');toast('身份验证成功，请选择商场福利');}
+ else {state.voted=true;currentP().count++;setPage('success');toast('助力成功！');}
+}
+function claimCoupon(id){
+ const c=couponTemplates.find(x=>x.id===id);if(!c)return;
+ if(state.coupons.some(x=>x.id===id)){toast('这张券已在你的券包中');return}
+ state.coupons.push({...c,code:'XMJ-'+Math.random().toString(36).slice(2,8).toUpperCase(),status:'unused',claimedAt:'2026-12-12',expires:'2026-12-27'});
+ state.couponCount++;
+ state.audit.unshift({time:new Date().toLocaleTimeString('zh-CN',{hour12:false}),operator:'系统',action:'用户领取 '+c.name,result:'成功'});
+ toast('领取成功，已放入我的券包');renderUser();renderRight()
+}
+function continueAfterCoupons(){setPage('follow')}
+function followAndClaim(){
+ state.follow=true;
+ if(!state.coupons.some(x=>x.id==='C004'))claimCoupon('C004');
+ setPage('member');toast('已模拟关注公众号，加码福利已发放')
+}
+function skipFollow(){state.follow=false;setPage('member')}
+function registerMember(){
+ const name=document.getElementById('memberName')?.value.trim()||'';
+ if(name.length<2){toast('请填写家长称呼（至少2个字）');return}
+ if(!document.getElementById('memberConsent')?.checked){toast('请先同意加入小马驹活动会员');return}
+ state.member=true;state.memberName=name;state.memberId='XMJ'+new Date().getFullYear()+String(Math.floor(100000+Math.random()*899999));
+ state.members++;
+ const rec=state.userRecords[0];if(rec)rec.member='已登记';
+ state.audit.unshift({time:new Date().toLocaleTimeString('zh-CN',{hour12:false}),operator:'系统',action:'用户主动登记小马驹活动会员',result:'成功'});
+ setPage('memberSuccess');renderRight();toast('会员登记成功')
+}
+function skipMember(){state.member=false;state.memberId='';setPage('wallet');toast('已暂不登记会员，不会生成会员编号')}
+function openWallet(tab='unused'){state.walletTab=tab;setPage('wallet')}
+function openCoupon(id){state.currentCoupon=state.coupons.find(x=>x.id===id)||couponTemplates.find(x=>x.id===id);setPage('couponDetail')}
+function confirmDemoRedeem(){
+ openModal('演示核销','<p>此操作仅用于原型演示：模拟商户核销员扫描并确认该券。真实系统必须由商户授权账号在服务端验券后完成核销。</p>',`<button class="ghost-btn" onclick="closeModal()">取消</button><button class="solid-btn" onclick="closeModal();simulateRedeem()">确认模拟核销</button>`);
+}
+function simulateRedeem(){
+ if(!state.currentCoupon){toast('没有可核销的消费券');return}
+ const i=state.coupons.findIndex(x=>x.id===state.currentCoupon.id);
+ if(i<0){toast('该券不在当前用户券包中');return}
+ const c=state.coupons[i];
+ if(c.status==='used'){toast('该券已核销');return}
+ c.status='used';state.used.push(c);state.redeemed++;
+ state.audit.unshift({time:new Date().toLocaleTimeString('zh-CN',{hour12:false}),operator:'演示核销员',action:'模拟核销 '+c.name,result:'成功'});
+ toast('模拟核销成功，券状态已更新');setPage('wallet');renderRight()
+}
+function showParticipants(){
+ const body=participants.map((x,i)=>`<div class="coupon" style="cursor:pointer" onclick="changeParticipant(${i});closeModal()"><img src="${x.avatar}" style="width:42px;height:42px;object-fit:cover;border-radius:12px"><div class="coupon-main"><strong>${x.name} · ${x.id}</strong><small>${x.title}</small></div><span class="pill">选择</span></div>`).join('');
+ openModal('切换选手',body,`<button class="ghost-btn" onclick="closeModal()">关闭</button>`);
+}
+function showShare(){
+ openModal('分享选手助力页',`<div class="center"><img src="${currentP().avatar}" style="width:76px;height:76px;object-fit:cover;border-radius:20px"><p><b>${currentP().name}</b>正在参加「以艺筑梦·少年当燃」青少儿美育实践展演，邀请你为TA送上一份鼓励。</p><div class="pill">示例分享链接：xmj.example/${currentP().id}</div></div><div class="notice">真实上线时由服务端生成带有选手share_id的专属链接和海报；本原型仅模拟复制/分享动作。</div>`,`<button class="ghost-btn" onclick="closeModal()">关闭</button><button class="solid-btn" onclick="copyShare()">复制分享链接</button>`)}
+function copyShare(){
+ const text='https://xmj.example/'+currentP().id;
+ if(navigator.clipboard?.writeText){navigator.clipboard.writeText(text).then(()=>toast('分享链接已复制（演示域名）')).catch(()=>toast('请手动复制演示链接：'+text))}
+ else toast('演示分享链接：'+text);
+ closeModal()
+}
+function changeParticipant(i){state.participantIndex=i;renderUser();toast('已切换至选手 '+currentP().id)}
+function renderRight(){
+ document.getElementById('liveUv').textContent=money(state.uv);
+ document.getElementById('liveVerified').textContent=money(state.verified);
+ document.getElementById('liveMembers').textContent=money(state.members);
+ document.getElementById('liveCoupons').textContent=money(state.couponCount);
+ document.getElementById('liveRedeemed').textContent=money(state.redeemed)
+}
+function commonHead(title,sub){return `<div class="eyebrow">XIAOMAJU · 12.12 YOUTH ART SHOW</div><h2 class="form-title">${title}</h2><p class="form-sub">${sub}</p>`}
+function qrSvg(seed='A012'){
+ let cells='';let n=21;for(let y=0;y<n;y++)for(let x=0;x<n;x++){let v=((x*13+y*7+seed.length*11+(x*y)%17)%5)<2;if(v)cells+=`<rect x="${x}" y="${y}" width="1" height="1" rx=".08"/>`}
+ // finder patterns
+ [[0,0],[14,0],[0,14]].forEach(([x,y])=>{cells+=`<rect x="${x}" y="${y}" width="7" height="7" fill="#111"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#111"/>`});
+ return `<svg viewBox="0 0 21 21" xmlns="http://www.w3.org/2000/svg"><rect width="21" height="21" fill="#fff"/><g fill="#17212b">${cells}</g></svg>`
+}
+function renderUser(){
+ const p=currentP(),s=document.getElementById('screen');let html='';
+ document.getElementById('pageLabel').textContent=({home:'活动助力',wechat:'微信授权',phone:'手机号验证',success:'助力成功',coupons:'领取福利',follow:'公众号加码',member:'会员登记',memberSuccess:'登记成功',wallet:'我的券包',couponDetail:'优惠券详情',profile:'会员中心',mall:'商场福利',mallList:'选择优惠券'}[state.page]||'小马驹');
+ document.getElementById('backBtn').style.visibility=state.page==='home'?'hidden':'visible';
+ if(state.page==='home'){
+ html=`<div class="hero"><img class="hero-img" src="${AVATARS[0]}"><div class="hero-copy"><div class="hero-tag">12.12 · YOUTH ART SHOW</div><h1>以艺筑梦<br>少年当燃</h1><p>每一次登台，都是成长的闪光。邀请亲友为小小艺术家送上鼓励。</p><span class="pill">📍 2026.12.12 · 民治星河 COCO City</span></div></div>
+ <div class="card"><div class="person"><img class="avatar" src="${p.avatar}"><div class="person-info"><h3>小小艺术家 · ${p.name}</h3><p>选手编号 ${p.id} · ${p.title}<br>${p.age} · 监护人管理展示资料</p></div><div class="assist-count">${p.count}<small>当前助力</small></div></div><div class="progress"><span style="width:${Math.min(92,35+p.count%60)}%"></span></div><div class="row-between micro"><span>${p.quote}</span><button class="text-btn" onclick="showShare()">分享给亲友 ↗</button></div><button class="primary" style="margin-top:12px" onclick="enterAssist()">${state.voted?'✓ 已为TA助力':'👍 为TA助力'}</button><div class="row-between" style="margin-top:7px"><button class="text-btn" onclick="showParticipants()">切换选手</button><span class="micro">示例分享页</span></div></div>
+ <div class="benefit-strip"><div class="gift">🎁</div><div style="flex:1"><strong>助力有礼 · 商场消费福利</strong><small>完成身份验证并成功助力，可领取参与商户基础福利券包</small></div><span style="color:#d97a27">›</span></div>
+ <div class="section-head">活动参与三步走<span>简单参与</span></div><div class="steps"><div class="step-chip"><b>01</b>浏览活动</div><div class="step-chip"><b>02</b>身份验证</div><div class="step-chip"><b>03</b>助力支持</div></div>
+ <div class="notice">活动由联合智行·小马驹组织，儿童展示内容由监护人管理；请勿在公开页面展示儿童手机号、住址等敏感信息。</div>
+ <div class="section-head">场外用户也可领券<span>无需先助力</span></div><div class="mall-card"><div class="mall-visual">🏬</div><div style="flex:1"><strong>进入民治星河 COCO City<br>消费券专区</strong><small>多重商户消费福利，助力孩子成长舞台</small></div><button class="mini-btn" onclick="enterMall()">进入 ›</button></div>
+ <div class="footer-note">小马驹 · 成长、陪伴、美好时光<br>本页面为产品交互演示，人物头像为AI生成示意图。</div>`;
+ }else if(state.page==='wechat'){
+ html=`<div class="center">${commonHead('微信身份授权','为记录本次活动参与、避免重复助力或重复领券，需要识别你的微信身份。')}<div class="big-icon" style="background:#e9f8ef;color:#22a568">◉</div><div class="card" style="text-align:left"><b style="font-size:12px">授权后将用于</b><p class="micro">• 建立本次活动唯一参与账号<br>• 记录助力、领券和活动来源<br>• 与手机号验证结果建立账号关联</p><div class="notice">仅在你主动点击助力或领取福利后发起授权。微信身份标识不等同于手机号。</div></div><button class="primary" onclick="authorizeWechat()">授权并继续</button><button class="text-btn" onclick="setPage('home')">暂不授权，返回活动页</button><div class="footer-note">演示环境：模拟微信公众号网页授权，不连接真实微信。</div></div>`;
+ }else if(state.page==='phone'){
+ html=`${commonHead('手机号验证','验证手机号用于建立唯一活动账号、记录参与行为及管理消费券。')}<div class="big-icon">📱</div><div class="input-group"><label>手机号码</label><input class="input" id="phoneInput" inputmode="numeric" maxlength="11" placeholder="请输入常用手机号" value="${state.phone}"></div><div class="input-group"><label>短信验证码</label><div class="code-row"><input class="input" id="otpInput" inputmode="numeric" maxlength="6" placeholder="请输入验证码"><button class="code-btn" onclick="toast('演示验证码已发送：123456')">获取验证码</button></div></div><label class="checkline"><input type="checkbox" id="privacyCheck">我已阅读个人信息处理说明，知悉手机号将用于本次活动身份识别、助力记录及消费券管理。</label><button class="primary" onclick="verifyPhone()">${state.entry==='mall'?'验证身份并进入领券专区':'验证并完成助力'}</button><div class="notice">演示验证码：<b>123456</b>。正式上线需接入短信服务并由服务端验证；页面不会将手机号展示给其他用户。</div><div class="footer-note">手机号验证与会员登记是两个独立步骤。</div>`;
+ }else if(state.page==='success'){
+ html=`<div class="center"><div class="success-mark">✓</div><h2 style="font-size:22px;margin:0 0 7px">助力成功！</h2><p class="form-sub">感谢你为 <b>${p.name}</b> 送上一份成长鼓励。</p><img src="${p.avatar}" style="width:82px;height:82px;object-fit:cover;border-radius:22px;margin:4px auto 10px"><div class="pill">选手 ${p.id} · 当前助力 ${p.count}</div></div><div class="benefit-strip"><div class="gift">🎁</div><div><strong>你的专属福利已开放</strong><small>可领取星河 COCO City 合作商户基础消费券</small></div></div><button class="primary" onclick="setPage('coupons')">立即领取消费券</button><button class="secondary" style="margin-top:8px" onclick="showShare()">继续分享给亲友</button><div class="footer-note">基础消费券与公众号关注加码福利分开设置。</div>`;
+ }else if(state.page==='coupons'){
+ html=`${commonHead('领取活动基础消费券','请选择适合自己的商户福利；每张券的适用门店、门槛和有效期以券面为准。')}${couponTemplates.slice(0,3).map(c=>{const got=state.coupons.some(x=>x.id===c.id);return `<div class="coupon"><div class="coupon-icon">${c.face}</div><div class="coupon-main"><strong>${c.name}</strong><small>${c.merchant}<br>${c.threshold} · ${c.valid}</small></div><div style="text-align:right"><div class="coupon-price">${c.price}</div><button class="mini-btn" ${got?'disabled':''} onclick="claimCoupon('${c.id}')">${got?'已领取':'领取'}</button></div></div>`}).join('')}<div class="notice">优惠由参与商户承担，具体库存和使用条件以商户申报及最终券面配置为准。领取成功后可在“我的消费券”查看。</div><button class="primary" onclick="continueAfterCoupons()">下一步：查看公众号加码福利</button><button class="text-btn" style="width:100%" onclick="openWallet()">先去我的券包</button>`;
+ }else if(state.page==='follow'){
+ html=`<div class="center">${commonHead('关注公众号 · 再领加码福利','关注联合智行公众号可领取本活动指定加码权益；此步骤自愿，不影响基础助力和已领取消费券。')}<div class="card"><div class="big-icon" style="background:#eaf8ef;color:#23a56b;margin-top:6px">◉</div><h3 style="margin:0 0 5px">联合智行公众号</h3><p class="micro">活动通知 · 商场福利 · 小马驹成长活动</p><div class="qrbox">${qrSvg('WXOFFICIAL')}</div><div class="pill">公众号关注入口示意二维码</div></div><div class="benefit-strip"><div class="gift">🎁</div><div><strong>关注后加码福利</strong><small>示例：额外领取一张生活服务券，具体以活动配置为准</small></div></div><button class="primary" onclick="followAndClaim()">我已关注，领取加码福利</button><button class="text-btn" onclick="skipFollow()">暂不关注，继续下一步</button><div class="footer-note">正式环境需确认公众号接口权限；无法自动核验时应显示待确认，不得将未知状态记为已关注。</div></div>`;
+ }else if(state.page==='member'){
+ html=`${commonHead('加入小马驹活动会员','会员用于沉淀活动参与记录、消费券权益和后续成长活动服务。是否加入由你自主决定。')}<div class="card"><div class="person"><img class="avatar" src="${AVATARS[3]}"><div class="person-info"><h3>小马驹活动会员</h3><p>活动记录 · 会员权益 · 成长陪伴服务</p></div></div><div class="input-group"><label>家长称呼</label><input class="input" id="memberName" placeholder="请输入家长称呼"></div><div class="input-group"><label>所在城市（选填）</label><input class="input" placeholder="例如：深圳"></div><label class="checkline"><input type="checkbox" id="memberConsent">我已阅读会员规则，并明确同意加入小马驹活动会员，创建会员编号及记录本次活动权益。</label><label class="checkline"><input type="checkbox">我愿意接收后续活动和福利通知（选填，默认不勾选）。</label></div><button class="primary" onclick="registerMember()">确认加入小马驹会员</button><button class="text-btn" style="width:100%" onclick="skipMember()">暂不登记会员</button><div class="notice">会员登记与营销通知授权分开；未同意会员登记，不创建会员编号。</div>`;
+ }else if(state.page==='memberSuccess'){
+ html=`<div class="center"><div class="success-mark">✓</div><h2 style="font-size:21px">注册成功！</h2><p class="form-sub">欢迎加入小马驹活动会员，后续活动权益可在会员中心查看。</p></div><div class="member-card"><div class="member-level">小马驹 · 活动会员</div><h2>${state.memberName}，欢迎加入</h2><small>会员编号　${state.memberId}</small></div><div class="benefit-strip"><div class="gift">👑</div><div><strong>会员权益已开通</strong><small>活动记录、消费券管理、后续活动优先通知（以实际授权为准）</small></div></div><button class="primary" onclick="setPage('profile')">进入我的会员中心</button><button class="secondary" style="margin-top:8px" onclick="openWallet()">查看我的消费券</button>`;
+ }else if(state.page==='wallet'){
+ const list=state.coupons.filter(c=>state.walletTab==='unused'?c.status==='unused':state.walletTab==='used'?c.status==='used':c.status==='expired');
+ html=`${commonHead('我的消费券','已领取的商户福利集中在这里，使用前请确认门店、门槛和有效期。')}<div class="tab-row"><button class="${state.walletTab==='unused'?'active':''}" onclick="openWallet('unused')">可使用 (${state.coupons.filter(c=>c.status==='unused').length})</button><button class="${state.walletTab==='used'?'active':''}" onclick="openWallet('used')">已使用 (${state.used.length})</button><button class="${state.walletTab==='expired'?'active':''}" onclick="openWallet('expired')">已过期</button></div>${list.length?list.map(c=>`<div class="coupon"><div class="coupon-icon">${c.face}</div><div class="coupon-main"><strong>${c.name}</strong><small>${c.merchant}<br>${c.threshold} · 有效期至 ${c.expires||'2026-12-27'}</small></div><div style="text-align:right"><div class="coupon-price">${c.price}</div><button class="mini-btn" onclick="openCoupon('${c.id}')">${c.status==='used'?'查看记录':'去使用'}</button></div></div>`).join(''):`<div class="card center" style="padding:28px 14px"><div class="big-icon">🎟️</div><b>这里还没有${state.walletTab==='unused'?'可使用的':''}消费券</b><p class="micro">完成助力或进入商场领券专区，选择喜欢的福利。</p><button class="secondary" onclick="state.entry='share';setPage('home')">返回活动首页</button></div>`}<button class="text-btn" style="width:100%" onclick="setPage('profile')">我的会员中心</button>`;
+ }else if(state.page==='couponDetail'){
+ const c=state.currentCoupon||couponTemplates[0],used=c.status==='used';
+ html=`<div class="card center" style="padding:18px"><div class="eyebrow">COCO CITY COUPON</div><div class="coupon-price" style="font-size:34px;margin:12px 0 4px">${c.price}</div><h2 style="margin:0 0 5px;font-size:17px">${c.name}</h2><p class="micro">${c.threshold} · ${c.merchant}</p><div class="qrbox">${qrSvg(c.code||c.id)}</div><b style="font-size:12px">${c.code||'XMJ-DEMO-001'}</b><p class="micro">请向参与商户出示此券，由商户工作人员扫码核销。</p><span class="pill">${used?'已核销':'有效消费券'}</span></div><div class="card"><b style="font-size:12px">使用规则</b><p class="micro">${c.terms||'仅限活动合作门店使用，具体以商户现场规则为准。'}<br>有效期：2026.12.12 — ${c.expires||'2026.12.27'}<br>优惠承担方：参与商户</p></div>${used?'<button class="secondary" disabled>该券已核销</button>':'<button class="primary" onclick="confirmDemoRedeem()">模拟商户扫码核销</button>'}<button class="text-btn" style="width:100%" onclick="openWallet()">返回我的消费券</button>`;
+ }else if(state.page==='profile'){
+ html=`<div class="member-card"><div class="member-level">小马驹 · ${state.member?'活动会员':'活动参与用户'}</div><div class="row-between"><h2>${state.member?state.memberName:'欢迎来到小马驹'}</h2><img src="${state.member?AVATARS[3]:AVATARS[0]}" style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #ffffff88"></div><small>${state.member?'会员编号　'+state.memberId:'完成会员登记后可生成会员编号'}</small></div><div class="card"><div class="row-between"><div><b style="font-size:13px">我的活动权益</b><p class="micro">助力记录、会员权益与消费券</p></div><span class="pill">${state.member?'会员已开通':'尚未登记会员'}</span></div><div class="steps"><div class="step-chip"><b>${state.voted?'1次':'0次'}</b>助力记录</div><div class="step-chip"><b>${state.coupons.length}张</b>已领消费券</div><div class="step-chip"><b>${state.used.length}张</b>已核销</div></div><button class="secondary" onclick="openWallet()">查看我的消费券</button></div>${state.member?'':`<button class="primary" onclick="setPage('member')">登记成为小马驹会员</button>`}<div class="card"><div class="row-between"><b style="font-size:12px">账号信息</b><span class="micro">已验证手机号</span></div><p class="micro">${state.phone?state.phone.slice(0,3)+'****'+state.phone.slice(-4):'尚未验证手机号'}</p><p class="micro">公众号关注状态：${state.follow?'已模拟关注':'未确认/未关注'}</p></div><button class="text-btn" style="width:100%" onclick="setPage('home')">返回活动首页</button>`;
+ }else if(state.page==='mall'){
+ html=`<div class="hero"><div class="hero-copy" style="width:100%"><div class="hero-tag">COCO CITY · MALL BENEFITS</div><h1>星河 COCO City<br>商户消费福利</h1><p>无需参与选手助力，也可以直接领取商场合作商户福利。</p><span class="pill">📍 民治星河 COCO City</span></div></div><div class="mall-card" style="margin-bottom:13px"><div class="mall-visual">🏬</div><div><strong>场外用户独立领券</strong><small>完成身份验证后，自主选择优惠券。</small></div></div><button class="primary" onclick="startMallAuth()">验证身份并进入领券专区</button><div class="notice">此入口不会自动生成选手助力记录，也不要求先参与投票。</div><div class="footer-note">商户优惠由参与商户承担；券数量和规则以实际申报为准。</div>`;
+ }else if(state.page==='mallList'){
+ html=`${commonHead('星河 COCO City 福利专区','你已完成身份验证。请选择想领取的优惠券，领取前可查看具体规则。')}${couponTemplates.map(c=>{const got=state.coupons.some(x=>x.id===c.id);return `<div class="coupon"><div class="coupon-icon">${c.face}</div><div class="coupon-main"><strong>${c.name}</strong><small>${c.merchant}<br>${c.threshold} · ${c.valid}</small></div><div style="text-align:right"><div class="coupon-price">${c.price}</div><button class="mini-btn" ${got?'disabled':''} onclick="claimCoupon('${c.id}')">${got?'已领取':'立即领取'}</button></div></div>`}).join('')}<button class="primary" style="margin-top:10px" onclick="openWallet()">查看我的券包 (${state.coupons.length})</button><button class="text-btn" style="width:100%" onclick="setPage('home')">返回活动首页</button><div class="footer-note">商场独立领券入口不会产生选手助力记录。</div>`;
+ }
+ s.innerHTML=html;renderFlow();renderRight();
+}
+function adminTab(tab,btn){
+ adminCurrent=tab;
+ document.querySelectorAll('.admin-nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));
+ renderAdmin()
+}
+function adminHeader(title,desc){return `<div class="admin-toolbar"><div><div class="eyebrow">XIAOMAJU OPERATIONS</div><h2 style="font-size:21px;margin:5px 0">${title}</h2><div class="micro">${desc}</div></div><span class="demo-tag">演示数据 · 非真实业务数据</span></div>`}
+function renderAdmin(){
+ const root=document.getElementById('adminMain');
+ let h=`<div class="admin-banner"><div><strong>12.12「以艺筑梦·少年当燃」活动运营中心</strong><small>民治星河 COCO City · 2026.12.12 · 活动状态：筹备演示</small></div><span class="demo-tag">距离活动：03天</span></div>`;
+ if(adminCurrent==='overview'){
+ h+=adminHeader('数据总览','实时监测活动访问、身份验证、会员新增、消费券领取与核销。');
+ h+=`<div class="kpis">
+ <div class="kpi"><small>活动访问 UV</small><strong>${money(state.uv)}</strong><em>↑ 演示数据</em></div>
+ <div class="kpi"><small>手机号验证成功</small><strong>${money(state.verified)}</strong><em>身份已验证</em></div>
+ <div class="kpi"><small>有效活动会员</small><strong>${money(state.members)}</strong><em>目标 20,000+</em></div>
+ <div class="kpi"><small>消费券领取</small><strong>${money(state.couponCount)}</strong><em>累计券张数</em></div></div>
+ <div class="admin-grid"><div class="admin-card"><h3>用户增长转化漏斗</h3>${[['活动页面访问',state.uv,'100%'],['微信身份识别',Math.round(state.uv*.76),'76%'],['手机号验证',state.verified,'49%'],['会员登记',state.members,'31%']].map(([n,v,p])=>`<div class="funnel-row"><span>${n}</span><div class="funnel-track"><span style="width:${Math.min(100,v/state.uv*100)}%"></span></div><b>${money(v)}</b></div>`).join('')}</div>
+ <div class="admin-card"><h3>近7日会员新增趋势</h3><div class="chart">${[28,37,43,58,62,76,88].map((v,i)=>`<div class="bar" style="height:${v}%"><small>${['06','07','08','09','10','11','12'][i]}日</small></div>`).join('')}</div></div></div>
+ <div class="admin-grid"><div class="admin-card"><h3>渠道来源分布</h3>${[['选手专属分享',44],['商场二维码',22],['商户门店',16],['现场物料',11],['其他',7]].map(([n,v])=>`<div class="funnel-row"><span>${n}</span><div class="funnel-track"><span style="width:${v}%"></span></div><b>${v}%</b></div>`).join('')}</div><div class="admin-card"><h3>活动核心指标</h3><div class="metric"><span>参与选手</span><strong>412</strong></div><div class="metric"><span>合作商户</span><strong>58</strong></div><div class="metric"><span>已核销券</span><strong>${money(state.redeemed)}</strong></div><div class="metric"><span>目标有效会员</span><strong>20,000+</strong></div></div></div>`;
+ }else if(adminCurrent==='funnel'){
+ h+=adminHeader('增长漏斗分析','每一步独立统计，不能把授权用户、助力用户和有效会员混为一谈。');
+ h+=`<div class="admin-card"><h3>活动用户转化漏斗</h3>${[['活动页访问',state.uv],['点击助力/领券',Math.round(state.uv*.82)],['微信身份授权',Math.round(state.uv*.76)],['手机号验证',state.verified],['会员登记成功',state.members],['公众号新增关注（独立指标）',Math.round(state.members*.73)]].map(([n,v])=>`<div class="funnel-row"><span>${n}</span><div class="funnel-track"><span style="width:${Math.min(100,v/state.uv*100)}%"></span></div><b>${money(v)}</b></div>`).join('')}</div><div class="notice">有效会员口径：微信身份已识别 + 手机号已验证 + 用户明确同意会员登记 + 成功生成唯一member_id + 去重及基础风险校验通过。公众号关注单独统计。</div>`;
+ }else if(adminCurrent==='users'){
+ h+=adminHeader('用户与会员管理','手机号默认脱敏；会员必须由用户明确同意后创建。');
+ h+=`<div class="admin-card"><div class="admin-toolbar"><h3>用户列表</h3><input class="search" placeholder="搜索手机号 / 来源" oninput="filterTable(this.value,'userTable')"></div><div class="table-wrap"><table id="userTable"><thead><tr><th>用户</th><th>手机号</th><th>来源</th><th>身份验证</th><th>会员状态</th><th>时间</th></tr></thead><tbody>${state.userRecords.map((u,i)=>`<tr><td>活动用户 ${i+1}</td><td>${u.phone}</td><td>${u.source}</td><td><span class="status">${u.status}</span></td><td><span class="status ${u.member==='已登记'?'':'warn'}">${u.member}</span></td><td>${u.time}</td></tr>`).join('')}</tbody></table></div></div>`;
+ }else if(adminCurrent==='participants'){
+ h+=adminHeader('选手管理','选手专属分享页、助力数和展示资料管理。');
+ h+=`<div class="admin-card"><div class="admin-toolbar"><h3>选手名单（演示）</h3><button class="solid-btn" onclick="toast('演示：正式后台可导入选手名单Excel')">导入选手名单</button></div><div class="table-wrap"><table><thead><tr><th>选手</th><th>编号</th><th>展示项目</th><th>当前助力</th><th>分享页</th><th>操作</th></tr></thead><tbody>${participants.map((p,i)=>`<tr><td><img src="${p.avatar}" style="width:28px;height:28px;border-radius:8px;object-fit:cover;vertical-align:middle;margin-right:6px">${p.name}</td><td>${p.id}</td><td>${p.title}</td><td>${p.count}</td><td><span class="status">已生成</span></td><td><button class="mini-btn" onclick="switchMode('user');changeParticipant(${i});setPage('home')">打开分享页</button></td></tr>`).join('')}</tbody></table></div></div>`;
+ }else if(adminCurrent==='coupons'){
+ h+=adminHeader('商户与消费券','商户报名、券模板、库存与领取情况。');
+ h+=`<div class="admin-card"><div class="admin-toolbar"><h3>消费券模板</h3><button class="solid-btn" onclick="openModal('新增消费券模板','<div class=\\'input-group\\'><label>券名称</label><input class=\\'input\\' id=\\'newCouponName\\' placeholder=\\'例如：亲子体验券\\'></div><div class=\\'input-group\\'><label>优惠金额</label><input class=\\'input\\' id=\\'newCouponPrice\\' placeholder=\\'例如：¥30\\'></div><div class=\\'input-group\\'><label>使用门槛</label><input class=\\'input\\' id=\\'newCouponThreshold\\' placeholder=\\'例如：满150元可用\\'></div>','<button class=\\'ghost-btn\\' onclick=\\'closeModal()\\'>取消</button><button class=\\'solid-btn\\' onclick=\\'addCoupon()\\'>保存模板</button>')">+ 新增券模板</button></div><div class="table-wrap"><table><thead><tr><th>券名称</th><th>商户类型</th><th>优惠</th><th>门槛</th><th>有效期</th><th>状态</th></tr></thead><tbody>${couponTemplates.map(c=>`<tr><td>${c.face} ${c.name}</td><td>${c.merchant}</td><td>${c.price}</td><td>${c.threshold}</td><td>领取后15天</td><td><span class="status">启用</span></td></tr>`).join('')}</tbody></table></div></div>`;
+ }else if(adminCurrent==='redemption'){
+ h+=adminHeader('核销与对账','核销数据用于后续商户消费核对和佣金核算；比例以签署协议为准。');
+ h+=`<div class="kpis"><div class="kpi"><small>已核销张数</small><strong>${state.redeemed}</strong><em>演示值</em></div><div class="kpi"><small>核销记录</small><strong>${state.used.length}</strong><em>本次模拟操作</em></div><div class="kpi"><small>佣金状态</small><strong>待对账</strong><em>比例需按协议配置</em></div><div class="kpi"><small>退款冲正</small><strong>0</strong><em>演示值</em></div></div><div class="admin-card"><h3>本次演示核销记录</h3><div class="table-wrap"><table><thead><tr><th>券名称</th><th>券码</th><th>用户</th><th>状态</th><th>备注</th></tr></thead><tbody>${state.used.length?state.used.map(c=>`<tr><td>${c.name}</td><td>${c.code}</td><td>当前演示用户</td><td><span class="status">已核销</span></td><td>模拟核销</td></tr>`).join(''):'<tr><td colspan="5">尚无本次模拟核销记录；可在用户端券详情中执行模拟核销。</td></tr>'}</tbody></table></div></div>`;
+ }else if(adminCurrent==='channels'){
+ h+=adminHeader('渠道与裂变分析','选手分享、商场二维码、商户门店等渠道独立归因。');
+ h+=`<div class="admin-card"><h3>渠道表现</h3><div class="table-wrap"><table><thead><tr><th>渠道</th><th>访问UV</th><th>身份验证</th><th>有效会员</th><th>领券人数</th><th>新增会员贡献</th></tr></thead><tbody><tr><td>选手专属分享链接</td><td>5,680</td><td>3,982</td><td>2,840</td><td>3,120</td><td>72%</td></tr><tr><td>商场独立二维码</td><td>2,840</td><td>1,682</td><td>630</td><td>1,560</td><td>16%</td></tr><tr><td>商户门店二维码</td><td>1,920</td><td>1,020</td><td>360</td><td>1,080</td><td>9%</td></tr><tr><td>现场活动物料</td><td>1,120</td><td>540</td><td>98</td><td>420</td><td>3%</td></tr></tbody></table></div><div class="notice">正式系统需记录首次触点与最近触点；同一手机号/微信身份只计一次新增会员。</div></div>`;
+ }else if(adminCurrent==='audit'){
+ h+=adminHeader('权限与操作日志','角色权限由服务端校验，关键敏感操作必须留痕。');
+ h+=`<div class="admin-card"><h3>角色权限示意</h3><div class="table-wrap"><table><thead><tr><th>角色</th><th>用户数据</th><th>券管理</th><th>核销</th><th>财务对账</th><th>系统设置</th></tr></thead><tbody><tr><td>超级管理员</td><td>全部</td><td>全部</td><td>全部</td><td>全部</td><td>全部</td></tr><tr><td>活动运营</td><td>脱敏查看</td><td>只读</td><td>无</td><td>无</td><td>无</td></tr><tr><td>商户核销员</td><td>无</td><td>本店只读</td><td>本店核销</td><td>无</td><td>无</td></tr><tr><td>财务</td><td>脱敏查看</td><td>协议只读</td><td>查看/审批冲正</td><td>全部</td><td>无</td></tr></tbody></table></div></div><div class="admin-card"><h3>关键操作日志</h3><div class="table-wrap"><table><thead><tr><th>时间</th><th>操作人</th><th>操作内容</th><th>结果</th></tr></thead><tbody>${state.audit.slice(0,12).map(a=>`<tr><td>${a.time}</td><td>${a.operator}</td><td>${a.action}</td><td><span class="status">${a.result}</span></td></tr>`).join('')}</tbody></table></div></div>`;
+ }
+ root.innerHTML=h;
+}
+function filterTable(value,id){
+ const table=document.getElementById(id);if(!table)return;
+ [...table.querySelectorAll('tbody tr')].forEach(row=>row.style.display=row.textContent.toLowerCase().includes(value.toLowerCase())?'':'none')
+}
+function addCoupon(){
+ const name=document.getElementById('newCouponName')?.value.trim(),price=document.getElementById('newCouponPrice')?.value.trim(),threshold=document.getElementById('newCouponThreshold')?.value.trim();
+ if(!name||!price||!threshold){toast('请填写完整券模板信息');return}
+ couponTemplates.push({id:'C'+String(couponTemplates.length+1).padStart(3,'0'),name,face:'🎁',merchant:'COCO City · 新增合作商户',price,threshold,valid:'领取后15天内有效',terms:'以商户最终确认的券面规则为准。'});
+ closeModal();renderAdmin();toast('消费券模板已添加（本地演示）')
+}
+function resetDemo(){
+ state=demoState();adminCurrent='overview';renderUser();renderRight();renderAdmin();toast('演示数据已重置')
+}
+renderUser();renderAdmin();
+</script>
+</body>
+</html>
