@@ -4,9 +4,9 @@
 
 ## 预览与发布
 
-- 线上访问： https://samkang3889.github.io/xiaomaju-growth-prototype/
 - 本地预览：下载仓库中的 `index.html`，使用 Chrome / Edge 直接打开。
-- GitHub Pages 由 `.github/workflows/deploy-pages.yml` 自动发布；向 `main` 分支推送更新后会自动重新部署。
+- GitHub Pages：仓库已配置 GitHub Actions 自动部署工作流。启用 Pages 并将 Build and deployment source 设为 GitHub Actions 后，向 `main` 分支推送更新会自动发布。
+- 预期访问地址：`https://samkang3889.github.io/xiaomaju-growth-prototype/`（以 Pages 部署成功后显示的地址为准）。
 
 ## 原型范围与上线注意事项
 
